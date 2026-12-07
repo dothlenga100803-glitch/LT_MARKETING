@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Marketing Học (市场营销学) - Lý Thuyết & Trắc Nghiệm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Tùy chỉnh thanh cuộn mượt mà */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .cn-text {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-slate-800 h-screen flex flex-col overflow-hidden">
+
+    <!-- Thanh điều hướng trên cùng (Header) -->
+    <header class="bg-white border-b border-slate-200 px-4 md:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-sm z-10">
+        <div class="flex items-center gap-3">
+            <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg md:text-xl text-slate-900 leading-tight">Ôn Thi Marketing Học <span class="cn-text text-indigo-600 font-semibold">(市场营销学)</span></h1>
+                <p class="text-xs md:text-sm text-slate-500">Giáo trình Hao Na & Yuan Fei • Lý thuyết song ngữ & Trắc nghiệm giải thích chi tiết</p>
+            </div>
+        </div>
+
+        <!-- Bộ chọn chương & Thống kê -->
+        <div class="flex items-center gap-3 flex-wrap">
+            <select id="chapterSelect" onchange="changeChapter()" class="bg-slate-50 border border-slate-300 text-slate-800 text-sm md:text-base rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-2.5 font-medium cursor-pointer">
+                <option value="all">📚 Tất cả các chương (Tổng ôn)</option>
+                <option value="ch1">Chương 1: Khái quát Marketing (市场营销概述)</option>
+                <option value="ch2">Chương 2: Kế hoạch chiến lược & Quản trị (战略计划与管理)</option>
+                <option value="ch3">Chương 3: Môi trường Marketing (市场营销环境)</option>
+                <option value="ch4">Chương 4: Hành vi mua hàng (市场购买行为)</option>
+                <option value="ch5">Chương 5: Nghiên cứu & Dự báo (调研与需求预测)</option>
+                <option value="ch7">Chương 7: Chiến lược Sản phẩm (产品营销策略)</option>
+                <option value="ch8">Chương 8: Chiến lược Giá (价格营销策略)</option>
+                <option value="ch9">Chương 9: Chiến lược Phân phối (分销策略)</option>
+                <option value="ch10">Chương 10: Chiến lược Xúc tiến (促销策略)</option>
+                <option value="ch11">Chương 11: Kế hoạch, Tổ chức & Kiểm soát (计划组织与控制)</option>
+            </select>
+
+            <div class="flex items-center gap-2 bg-indigo-50 px-3.5 py-2 rounded-xl border border-indigo-100">
+                <span class="text-sm font-medium text-indigo-700">Điểm:</span>
+                <span id="scoreDisplay" class="text-base font-bold text-indigo-900">0 / 0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thanh chuyển Tab chính (Áp dụng cho cả Máy tính & Điện thoại) -->
+    <nav class="bg-white border-b border-slate-200 px-4 md:px-6 shrink-0 shadow-sm z-10">
+        <div class="max-w-5xl mx-auto flex gap-2 md:gap-4">
+            <button id="tabTheory" onclick="switchMainTab('theory')" class="flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-indigo-600 border-b-4 border-indigo-600 flex items-center justify-center gap-2 transition">
+                <span>📖</span>
+                <span>1. Học Lý Thuyết Trọng Tâm</span>
+            </button>
+            <button id="tabQuiz" onclick="switchMainTab('quiz')" class="flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-slate-500 hover:text-slate-800 border-b-4 border-transparent flex items-center justify-center gap-2 transition">
+                <span>✍️</span>
+                <span>2. Luyện Đề Trắc Nghiệm</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Khu vực nội dung chính (Hiển thị từng phần toàn màn hình, chữ to rõ) -->
+    <main class="flex-1 overflow-hidden bg-slate-50">
+        
+        <!-- PHẦN 1: LÝ THUYẾT (THEORY PANEL) -->
+        <section id="theoryPanel" class="w-full h-full flex flex-col overflow-hidden">
+            <!-- Thanh công cụ Lý thuyết -->
+            <div class="bg-white border-b border-slate-200 px-4 py-3 shrink-0">
+                <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="relative flex-1 min-w-[240px]">
+                        <input type="text" id="searchInput" onkeyup="filterTheory()" placeholder="Tìm thuật ngữ (VD: 4P, BCG, 撇脂定价, 暗箱...)" class="w-full pl-10 pr-4 py-2.5 text-base bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 absolute left-3 top-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <button onclick="toggleChineseOnly()" id="btnToggleLang" class="px-4 py-2.5 text-sm md:text-base font-semibold bg-indigo-50 border border-indigo-200 rounded-xl hover:bg-indigo-100 text-indigo-700 whitespace-nowrap transition">
+                        Song ngữ: BẬT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nội dung Lý thuyết cuộn được -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8">
+                <div id="theoryContent" class="max-w-5xl mx-auto space-y-8 pb-10">
+                    <!-- Nội dung được render bằng JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PHẦN 2: TRẮC NGHIỆM (QUIZ PANEL) -->
+        <section id="quizPanel" class="hidden w-full h-full flex-col overflow-hidden">
+            <!-- Thanh công cụ Trắc nghiệm -->
+            <div class="bg-white border-b border-slate-200 px-4 py-3 shrink-0">
+                <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="setQuizMode('all')" id="modeAll" class="px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-indigo-600 text-white shadow-sm transition">
+                            Tất cả câu hỏi
+                        </button>
+                        <button onclick="setQuizMode('wrong')" id="modeWrong" class="px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+                            Câu làm sai <span id="wrongCountBadge" class="bg-rose-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleQuizVietnamese()" id="btnToggleQuizVi" class="px-4 py-2 text-sm md:text-base font-semibold bg-indigo-50 border border-indigo-200 rounded-xl hover:bg-indigo-100 text-indigo-700 transition">
+                            Dịch Việt: BẬT
+                        </button>
+                        <button onclick="shuffleQuiz()" class="px-4 py-2 text-sm md:text-base font-medium bg-white border border-slate-300 rounded-xl hover:bg-slate-100 text-slate-700 transition">
+                            🔀 Trộn đề
+                        </button>
+                        <button onclick="resetQuiz()" class="px-4 py-2 text-sm md:text-base font-medium bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 text-rose-700 transition">
+                            ↺ Làm lại
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách câu hỏi trắc nghiệm cuộn được -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-8">
+                <div id="quizContent" class="max-w-4xl mx-auto space-y-6 pb-10">
+                    <!-- Câu hỏi được render bằng JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hộp thông báo Toast (Thay thế alert) -->
+    <div id="toastBox" class="fixed bottom-4 right-4 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Thông báo
+    </div>
+
+    <script>
+        // ==========================================
+        // DỮ LIỆU LÝ THUYẾT TRỌNG TÂM (CHƯƠNG 1 - 11)
+        // ==========================================
+        const theoryData = [
+            {
+                id: "ch1",
+                title: "Chương 1: Khái quát về Marketing (市场营销概述)",
+                sections: [
+                    {
+                        heading: "1. Ba yếu tố cấu thành thị trường (市场的三要素)",
+                        cn: "市场 = 人口 + 购买力 + 购买欲望。这三个要素相互制约，缺一不可。",
+                        vi: "Thị trường = Dân số + Sức mua + Mong muốn mua. Ba yếu tố này ràng buộc lẫn nhau, thiếu một yếu tố cũng không thể hình thành thị trường.",
+                        note: "Công thức kinh điển hay ra thi trắc nghiệm. Thiếu sức mua hoặc thiếu nhu cầu đều không tạo thành thị trường thực tế."
+                    },
+                    {
+                        heading: "2. Marketing giao dịch vs. Marketing quan hệ (交易营销与关系营销)",
+                        cn: "交易营销以价格为主要竞争手段，注重市场占有率；关系营销由贝里(Berry)提出，强调顾客忠诚度与长期互利关系。",
+                        vi: "Marketing giao dịch lấy giá cả làm công cụ cạnh tranh chính, chú trọng thị phần; Marketing quan hệ do Berry đề xuất, nhấn mạnh lòng trung thành của khách hàng và quan hệ hợp tác lâu dài.",
+                        note: "Phân biệt từ khóa: 交易营销 -> 市场占有率 (Thị phần); 关系营销 -> 顾客忠诚度 (Lòng trung thành)."
+                    },
+                    {
+                        heading: "3. Tổ hợp Marketing 4P (市场营销组合 4P)",
+                        cn: "1960年，杰罗姆·麦卡锡 (Jerome McCarthy) 将营销要素概括为：产品 (Product)、价格 (Price)、渠道 (Place)、促销 (Promotion)。",
+                        vi: "Năm 1960, Jerome McCarthy khái quát hóa các yếu tố Marketing thành 4P: Sản phẩm, Giá cả, Kênh phân phối và Xúc tiến.",
+                        note: "Lưu ý phân biệt: Neil Borden (1950) đề xuất khái niệm 'Marketing Mix'; Jerome McCarthy (1960) rút gọn thành '4P'."
+                    }
+                ]
+            },
+            {
+                id: "ch2",
+                title: "Chương 2: Kế hoạch chiến lược & Quản trị (战略计划与营销管理)",
+                sections: [
+                    {
+                        heading: "1. Ma trận BCG (波士顿咨询集团法 - BCG矩阵)",
+                        cn: "根据市场增长率（高低分界线通常为10%）和相对市场占有率（高低分界线通常为1.0或1.5），将业务分为：明星类、现金牛类、问号类、瘦狗类。",
+                        vi: "Dựa trên tỷ lệ tăng trưởng thị trường (mốc 10%) và thị phần tương đối (mốc 1.0 hoặc 1.5), chia SBU thành 4 nhóm: Ngôi sao (Stars), Bò sữa (Cash Cows), Dấu hỏi (Question Marks) và Chó mực (Dogs).",
+                        note: "现金牛类 (Bò sữa): Tăng trưởng thấp (<10%), thị phần cao (>1.5) -> Sinh nhiều tiền mặt nhất để nuôi các SBU khác."
+                    },
+                    {
+                        heading: "2. Marketing ngược (逆向营销 - Bottom-up Marketing)",
+                        cn: "逆向营销主张“战术应当支配战略，然后战略推动战术”。",
+                        vi: "Marketing ngược chủ trương 'Chiến thuật nên chi phối chiến lược, sau đó chiến lược thúc đẩy chiến thuật'.",
+                        note: "Trái ngược với tư duy truyền thống (Top-down: chiến lược quyết định chiến thuật)."
+                    },
+                    {
+                        heading: "3. Chiến lược đa dạng hóa (多元化增长战略)",
+                        cn: "包括三种：同心多元化（利用原有技术）、水平多元化（利用原有市场和渠道，采用不同技术）、集团多元化（跨行业完全无关）。",
+                        vi: "Gồm 3 loại: Đa dạng hóa đồng tâm (tận dụng công nghệ cũ), Đa dạng hóa ngang (tận dụng thị trường/kênh cũ nhưng công nghệ mới), Đa dạng hóa tập đoàn (ngành mới hoàn toàn).",
+                        note: "Ví dụ kinh điển: Nhà máy phân bón sản xuất thêm thuốc trừ sâu cho nông dân -> 水平多元化 (Đa dạng hóa ngang)."
+                    },
+                    {
+                        heading: "4. Quản trị nhu cầu: Giảm bớt vs. Phản đối (降低营销 vs 反营销)",
+                        cn: "过量需求（如旺季景区超载）采取“降低营销”(Demarketing)；有害需求（如毒品、香烟）采取“反营销”(Countermarketing)以彻底消灭需求。",
+                        vi: "Nhu cầu quá mức (quá tải mùa du lịch) dùng 'Marketing giảm bớt'; Nhu cầu có hại (ma túy, thuốc lá) dùng 'Marketing phản đối' để tiêu diệt hoàn toàn nhu cầu.",
+                        note: "Hay nhầm lẫn giữa 降低营销 (giảm tạm thời/một phần) và 反营销 (tiêu diệt hoàn toàn)."
+                    }
+                ]
+            },
+            {
+                id: "ch3",
+                title: "Chương 3: Môi trường Marketing (市场营销环境)",
+                sections: [
+                    {
+                        heading: "1. Định luật Engel (恩格尔定律)",
+                        cn: "随着家庭收入增加，用于购买食品的支出占家庭收入的比重（恩格尔系数）会下降；用于娱乐、教育、保健和储蓄的比重会上升。",
+                        vi: "Khi thu nhập gia đình tăng lên, tỷ trọng chi tiêu thực phẩm (Hệ số Engel) sẽ giảm xuống; tỷ trọng chi cho giải trí, giáo dục, y tế và tiết kiệm tăng lên.",
+                        note: "Hệ số Engel càng thấp chứng tỏ mức sống của gia đình/quốc gia càng cao."
+                    },
+                    {
+                        heading: "2. Ma trận Cơ hội - Đe dọa (机会与威胁分析矩阵)",
+                        cn: "理想业务（高机会、低威胁）；冒险业务（高机会、高威胁）；成熟业务（低机会、低威胁）；困难业务（低机会、高威胁）。",
+                        vi: "Kinh doanh lý tưởng (Cơ hội cao, Đe dọa thấp); Kinh doanh mạo hiểm (Cơ hội cao, Đe dọa cao); Kinh doanh trưởng thành (Cơ hội thấp, Đe dọa thấp); Kinh doanh khó khăn (Cơ hội thấp, Đe dọa cao).",
+                        note: "Nhớ kỹ 4 ô tương ứng với mức độ 高/低 (Cao/Thấp) của 机会 và 威胁."
+                    }
+                ]
+            },
+            {
+                id: "ch4",
+                title: "Chương 4: Hành vi mua hàng (市场购买行为分析)",
+                sections: [
+                    {
+                        heading: "1. Bốn loại hành vi mua của người tiêu dùng (Assael 模型)",
+                        cn: "① 复杂的购买行为（高度介入+品牌差异大）；② 减少失调感的购买行为（高度介入+品牌差异小）；③ 寻求多样化的购买行为（低度介入+品牌差异大）；④ 习惯性的购买行为（低度介入+品牌差异小）。",
+                        vi: "① Mua phức tạp (Tham gia cao + Khác biệt thương hiệu lớn); ② Mua giảm bất hòa (Tham gia cao + Khác biệt nhỏ); ③ Mua tìm kiếm đa dạng (Tham gia thấp + Khác biệt lớn); ④ Mua theo thói quen (Tham gia thấp + Khác biệt nhỏ).",
+                        note: "Ví dụ: Mua bánh quy (低度介入 + 品牌差异大) -> 寻求多样化的购买行为."
+                    },
+                    {
+                        heading: "2. Phân tích giá trị trong mua hàng công nghiệp (价值分析)",
+                        cn: "迈尔斯 (Miles) 提出：V = F / C（价值 = 功能 / 成本）。",
+                        vi: "Miles đề xuất công thức: V = F / C (Giá trị = Công năng / Chi phí).",
+                        note: "F là Function (Công năng), C là Cost (Chi phí)."
+                    },
+                    {
+                        heading: "3. Mua sắm chính phủ từ một nguồn duy nhất (单一来源采购)",
+                        cn: "必须保证原有采购项目一致性或服务配套的要求，需要继续从原供应商处添购，且添购资金总额不超过原合同采购金额的 10%。",
+                        vi: "Khi cần mua bổ sung từ nhà cung cấp cũ để đảm bảo tính đồng bộ, tổng kinh phí mua thêm không được vượt quá 10% giá trị hợp đồng gốc.",
+                        note: "Con số bắt buộc phải nhớ: 10%."
+                    }
+                ]
+            },
+            {
+                id: "ch5",
+                title: "Chương 5: Nghiên cứu thị trường & Dự báo (市场调研与需求预测)",
+                sections: [
+                    {
+                        heading: "1. Phương pháp Delphi (德尔菲法)",
+                        cn: "德尔菲法属于“专家意见法”（定性预测法），通过匿名背靠背多轮函询征求专家意见，避免从众心理。",
+                        vi: "Phương pháp Delphi thuộc nhóm 'Phương pháp ý kiến chuyên gia' (dự báo định tính), gửi phiếu hỏi ẩn danh nhiều vòng độc lập để tránh tâm lý đám đông.",
+                        note: "Từ khóa nhận diện: 匿名 (Ẩn danh), 多轮反馈 (Phản hồi nhiều vòng), 专家意见法 (Ý kiến chuyên gia)."
+                    }
+                ]
+            },
+            {
+                id: "ch7",
+                title: "Chương 7: Chiến lược Sản phẩm (产品营销策略)",
+                sections: [
+                    {
+                        heading: "1. Quy tắc đặt tên thương hiệu & Định luật DuPont",
+                        cn: "品牌命名长度一般以不超过五个字为宜。美国杜邦公司调查发现，63%的消费者是根据商品包装来选购商品的（杜邦定律）。",
+                        vi: "Độ dài tên thương hiệu không nên quá 5 chữ. Khảo sát của DuPont phát hiện 63% người tiêu dùng mua hàng dựa vào bao bì (Định luật DuPont).",
+                        note: "Hai con số hay hỏi: Tên thương hiệu ≤ 5 chữ (五个字); Định luật DuPont = 63%."
+                    },
+                    {
+                        heading: "2. Lý thuyết khuếch tán đổi mới của Rogers (创新扩散理论)",
+                        cn: "创新采用者 (2.5%) -> 早期采用者 (13.5%，常扮演“意见领袖”) -> 早期大众 (34%) -> 晚期大众 (34%) -> 落后采用者 (16%)。",
+                        vi: "Người tiên phong (2.5%) -> Người chấp nhận sớm (13.5% - đóng vai trò thủ lĩnh dư luận) -> Số đông sớm (34%) -> Số đông muộn (34%) -> Người lạc hậu (16%).",
+                        note: "早期采用者 (13.5%) chính là 意见领袖 (Opinion Leaders)."
+                    }
+                ]
+            },
+            {
+                id: "ch8",
+                title: "Chương 8: Chiến lược Giá (价格营销策略)",
+                sections: [
+                    {
+                        heading: "1. Giới hạn của định giá & Định giá thâm nhập (渗透定价)",
+                        cn: "最高价格取决于市场需求，最低价格取决于成本费用。渗透定价的前提条件：① 需求价格弹性大；② 具有规模经济效益。",
+                        vi: "Giá cao nhất phụ thuộc nhu cầu thị trường, giá thấp nhất phụ thuộc chi phí. Tiền đề định giá thâm nhập: ① Độ co giãn cầu theo giá lớn; ② Có hiệu quả kinh tế theo quy mô.",
+                        note: "Ngược lại với 渗透定价 (giá thấp chiếm thị phần) là 撇脂定价 (định giá hớt váng - giá cao ban đầu)."
+                    },
+                    {
+                        heading: "2. Định giá theo khu vực: FOB vs. CIF",
+                        cn: "FOB（离岸价）：买方承担运费和风险；CIF（到岸价）：卖方承担出厂价、运费以及运至目的港的保险费。",
+                        vi: "FOB (Giá giao lên tàu nơi đi): Người mua chịu cước phí và rủi ro; CIF (Giá giao tại cảng đích): Người bán chịu giá xuất xưởng, cước vận chuyển và bảo hiểm tới cảng đích.",
+                        note: "CIF = Cost + Insurance + Freight (Người bán chịu cả cước và bảo hiểm)."
+                    }
+                ]
+            },
+            {
+                id: "ch9",
+                title: "Chương 9: Chiến lược Phân phối (分销策略)",
+                sections: [
+                    {
+                        heading: "1. Chiều rộng kênh phân phối & Quyền sở hữu hàng hóa",
+                        cn: "便利品（牙膏、饮料）通常采用“密集分销”。“商人批发商”拥有商品所有权，而“经纪人和代理商”没有所有权，只赚取佣金。",
+                        vi: "Hàng tiện lợi (kem đánh răng, đồ uống) dùng 'Phân phối rộng rãi/dày đặc'. 'Thương nhân bán buôn' có quyền sở hữu hàng hóa, còn 'Môi giới và đại lý' không có quyền sở hữu, chỉ hưởng hoa hồng.",
+                        note: "Điểm phân biệt cốt lõi giữa 商人批发商 và 经纪人/代理商 là 所有权 (Quyền sở hữu)."
+                    }
+                ]
+            },
+            {
+                id: "ch10",
+                title: "Chương 10: Chiến lược Xúc tiến (促销策略)",
+                sections: [
+                    {
+                        heading: "1. Công cụ xúc tiến giai đoạn Suy thoái & Ngân sách quảng cáo",
+                        cn: "产品进入“衰退期”应以营业推广（销售促进）为主，辅以减价。制定广告预算时，“销售百分比法”最大的缺点是把销售收入当成广告支出的原因，导致因果倒置。",
+                        vi: "Giai đoạn suy thoái nên lấy khuyến mại (xúc tiến bán) làm chính, kết hợp giảm giá. Nhược điểm lớn nhất của 'Phương pháp tỷ lệ % doanh số' là coi doanh thu là nguyên nhân của quảng cáo, gây đảo ngược nhân quả.",
+                        note: "Từ khóa nhược điểm của 销售百分比法: 因果倒置 (Đảo ngược nhân quả)."
+                    }
+                ]
+            },
+            {
+                id: "ch11",
+                title: "Chương 11: Kế hoạch, Tổ chức & Kiểm soát (计划、组织与控制)",
+                sections: [
+                    {
+                        heading: "1. Kiểm soát khả năng sinh lời & Kiểm toán Marketing",
+                        cn: "衡量不同产品、地区、顾客群和渠道的盈亏情况属于“盈利能力控制”。市场营销审计具有四大特性：全面性、系统性、独立性、定期性。",
+                        vi: "Đo lường lời lỗ theo từng sản phẩm, khu vực, nhóm khách hàng, kênh phân phối thuộc 'Kiểm soát khả năng sinh lời'. Kiểm toán Marketing có 4 đặc tính: Toàn diện, Hệ thống, Độc lập, Định kỳ.",
+                        note: "4 đặc tính của 市场营销审计: 全面性、系统性、独立性、定期性."
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // NGÂN HÀNG CÂU HỎI TRẮC NGHIỆM (SONG NGỮ TRUNG - VIỆT CHUẨN GIÁO TRÌNH)
+        // ==========================================
+        const quizQuestions = [
+            // CHƯƠNG 1
+            {
+                id: 1,
+                chapter: "ch1",
+                questionCn: "从市场营销学的角度来看，市场包含的三个相互制约、缺一不可的要素是（ ）。",
+                questionVi: "Theo quan điểm Marketing học, ba yếu tố ràng buộc lẫn nhau và không thể thiếu cấu thành nên thị trường là ( ).",
+                optionsCn: [
+                    "A. 人口 + 产品 + 价格",
+                    "B. 人口 + 购买力 + 购买欲望",
+                    "C. 卖主 + 买主 + 交易场所",
+                    "D. 需求 + 供给 + 分销渠道"
+                ],
+                optionsVi: [
+                    "Dân số + Sản phẩm + Giá cả",
+                    "Dân số + Sức mua + Mong muốn mua",
+                    "Người bán + Người mua + Địa điểm giao dịch",
+                    "Nhu cầu + Cung ứng + Kênh phân phối"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (人口 + 购买力 + 购买欲望). Giáo trình Chương 1 nêu rõ công thức: 市场 = 人口 + 购买力 + 购买欲望. Thiếu 1 trong 3 yếu tố thì không thể hình thành thị trường thực tế.",
+                    wrong: "Các đáp án A, C, D sai vì: 交易场所 (địa điểm giao dịch) chỉ là khái niệm thị trường cổ điển; 产品, 价格 hay 分销渠道 thuộc về biến số Marketing mix (4P) của doanh nghiệp chứ không phải yếu tố cấu thành thị trường."
+                }
+            },
+            {
+                id: 2,
+                chapter: "ch1",
+                questionCn: "“交易营销”与“关系营销”最核心的区别在于（ ）。",
+                questionVi: "Sự khác biệt cốt lõi nhất giữa 'Marketing giao dịch (交易营销)' và 'Marketing quan hệ (关系营销)' nằm ở điểm nào ( ).",
+                optionsCn: [
+                    "A. 交易营销强调顾客忠诚度，关系营销强调市场占有率",
+                    "B. 交易营销强调市场占有率，关系营销强调顾客忠诚度与长期关系",
+                    "C. 关系营销只适用于快速消费品，交易营销只适用于工业品",
+                    "D. 关系营销不关注企业的长期经济利益"
+                ],
+                optionsVi: [
+                    "Marketing giao dịch nhấn mạnh lòng trung thành khách hàng, Marketing quan hệ nhấn mạnh thị phần",
+                    "Marketing giao dịch nhấn mạnh thị phần, Marketing quan hệ nhấn mạnh lòng trung thành khách hàng và quan hệ lâu dài",
+                    "Marketing quan hệ chỉ áp dụng cho hàng tiêu dùng nhanh, Marketing giao dịch chỉ áp dụng cho hàng công nghiệp",
+                    "Marketing quan hệ không quan tâm đến lợi ích kinh tế dài hạn của doanh nghiệp"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác. Giáo trình Chương 1 phân biệt: 交易营销 (Marketing giao dịch) lấy giá cả làm công cụ cạnh tranh chính và chú trọng 市场占有率 (thị phần); còn 关系营销 (Marketing quan hệ - do Berry đề xuất) chú trọng 顾客忠诚度 (lòng trung thành khách hàng) và mạng lưới quan hệ lâu dài.",
+                    wrong: "A đảo ngược khái niệm của hai loại hình. C sai vì Marketing quan hệ ra đời từ lĩnh vực dịch vụ và B2B. D sai vì Marketing quan hệ hướng tới lợi ích lâu dài."
+                }
+            },
+            {
+                id: 3,
+                chapter: "ch1",
+                questionCn: "1960年，将市场营销组合概括为著名的“4P”（产品、价格、渠道、促销）的学者是（ ）。",
+                questionVi: "Năm 1960, học giả nào đã khái quát hóa tổ hợp Marketing thành '4P' nổi tiếng (Sản phẩm, Giá cả, Kênh phân phối, Xúc tiến) ( ).",
+                optionsCn: [
+                    "A. 菲利普·科特勒 (Philip Kotler)",
+                    "B. 尼尔·博登 (Neil Borden)",
+                    "C. 杰罗姆·麦卡锡 (Jerome McCarthy)",
+                    "D. 彼得·德鲁克 (Peter Drucker)"
+                ],
+                optionsVi: [
+                    "Philip Kotler",
+                    "Neil Borden",
+                    "Jerome McCarthy",
+                    "Peter Drucker"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (杰罗姆·麦卡锡 - Jerome McCarthy). Năm 1960 ông đã khái quát hóa các yếu tố Marketing thành tổ hợp 4P (Product, Price, Place, Promotion).",
+                    wrong: "A (菲利普·科特勒) nổi tiếng với định vị, marketing xã hội. B (尼尔·博登) đề xuất khái niệm 'Marketing Mix' (12 yếu tố) vào năm 1950. D (彼得·德鲁克) là bậc thầy quản trị."
+                }
+            },
+            // CHƯƠNG 2
+            {
+                id: 4,
+                chapter: "ch2",
+                questionCn: "“逆向营销（Bottom-up marketing）”主张战略与战术之间应保持怎样的关系？（ ）",
+                questionVi: "'Marketing ngược (逆向营销 / Bottom-up marketing)' chủ trương mối quan hệ giữa chiến lược và chiến thuật phải như thế nào? ( )",
+                optionsCn: [
+                    "A. 战略应当自上而下地支配战术",
+                    "B. 战术应当支配战略，然后战略推动战术",
+                    "C. 只需要关注短期战术，完全忽略长期战略",
+                    "D. 战略与战术各自独立运行，互不干涉"
+                ],
+                optionsVi: [
+                    "Chiến lược phải chi phối chiến thuật từ trên xuống dưới",
+                    "Chiến thuật nên chi phối chiến lược, sau đó chiến lược thúc đẩy chiến thuật",
+                    "Chỉ cần quan tâm chiến thuật ngắn hạn, bỏ qua hoàn toàn chiến lược dài hạn",
+                    "Chiến lược và chiến thuật vận hành độc lập, không can thiệp nhau"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác. Giáo trình Chương 2 nêu rõ: 逆向营销意味着“战术应当支配战略，然后战略推动战术” (Chiến thuật chi phối chiến lược, sau đó chiến lược chắp cánh thúc đẩy chiến thuật).",
+                    wrong: "A là quan điểm quản trị truyền thống (Top-down). C và D sai vì chiến lược vẫn đóng vai trò định hướng và thúc đẩy chiến thuật."
+                }
+            },
+            {
+                id: 5,
+                chapter: "ch2",
+                questionCn: "在波士顿咨询集团法（BCG矩阵）中，“市场增长率低（<10%）但相对市场占有率高（>1.5）”的战略业务单位属于（ ）。",
+                questionVi: "Trong phương pháp ma trận BCG (波士顿咨询集团法), đơn vị kinh doanh chiến lược (SBU) có 'tỷ lệ tăng trưởng thị trường thấp (<10%) nhưng thị phần tương đối cao (>1.5)' thuộc nhóm nào ( ).",
+                optionsCn: [
+                    "A. 问号类 (Question Marks)",
+                    "B. 明星类 (Stars)",
+                    "C. 现金牛类 (Cash Cows)",
+                    "D. 瘦狗类 (Dogs)"
+                ],
+                optionsVi: [
+                    "Nhóm Dấu hỏi",
+                    "Nhóm Ngôi sao",
+                    "Nhóm Bò sữa",
+                    "Nhóm Chó mực"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (现金牛类 - Bò sữa). Nằm ở góc dưới bên trái ma trận BCG: tăng trưởng thị trường thấp (<10%) nên cần ít vốn đầu tư, nhưng thị phần tương đối cao nên tạo ra nguồn tiền mặt lớn để nuôi các SBU khác.",
+                    wrong: "A (问号类): tăng trưởng cao, thị phần thấp. B (明星类): tăng trưởng cao, thị phần cao. D (瘦狗类): tăng trưởng thấp, thị phần thấp."
+                }
+            },
+            {
+                id: 6,
+                chapter: "ch2",
+                questionCn: "当市场面临“过量需求”（例如旅游旺季景区游客超载导致古迹受损）时，企业的营销管理任务是（ ）。",
+                questionVi: "Khi thị trường đối mặt với 'Nhu cầu quá mức (过量需求)' (ví dụ mùa cao điểm khách du lịch quá tải làm hư hại di tích), nhiệm vụ quản trị Marketing của doanh nghiệp là ( ).",
+                optionsCn: [
+                    "A. 反营销（彻底消灭需求）",
+                    "B. 降低营销（暂时或永久地降低需求水平）",
+                    "C. 协调营销（使需求与供给在时间上协调一致）",
+                    "D. 重振营销（使衰退的需求重新回升）"
+                ],
+                optionsVi: [
+                    "Marketing phản đối (tiêu diệt hoàn toàn nhu cầu)",
+                    "Marketing giảm bớt (tạm thời hoặc vĩnh viễn giảm mức độ nhu cầu)",
+                    "Marketing điều hòa (điều chỉnh nhu cầu khớp với cung theo thời gian)",
+                    "Marketing tái tạo (làm nhu cầu đang suy giảm hồi phục trở lại)"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (降低营销 - Demarketing). Giáo trình Chương 2 phân biệt rõ: Đối với 过量需求 (Nhu cầu quá mức), nhiệm vụ là 降低营销 (giảm mức độ nhu cầu thông qua tăng giá, giảm khuyến mãi, không phải tiêu diệt nhu cầu).",
+                    wrong: "A (反营销) chỉ dùng cho 有害需求 (Nhu cầu có hại - ma túy, thuốc lá) nhằm tiêu diệt nhu cầu. C dùng cho 不规则需求. D dùng cho 下降需求."
+                }
+            },
+            {
+                id: 7,
+                chapter: "ch2",
+                questionCn: "某化肥厂决定利用现有的农民客户群体和分销渠道，投资生产不同技术工艺的农药产品。这种增长战略属于（ ）。",
+                questionVi: "Một nhà máy phân bón quyết định tận dụng nhóm khách hàng nông dân và kênh phân phối hiện có để đầu tư sản xuất thuốc trừ sâu (công nghệ kỹ thuật khác). Chiến lược tăng trưởng này thuộc loại nào ( ).",
+                optionsCn: [
+                    "A. 同心多元化",
+                    "B. 水平多元化",
+                    "C. 集团多元化",
+                    "D. 后向一体化"
+                ],
+                optionsVi: [
+                    "Đa dạng hóa đồng tâm",
+                    "Đa dạng hóa ngang",
+                    "Đa dạng hóa tập đoàn",
+                    "Hội nhập về phía sau"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (水平多元化 - Đa dạng hóa ngang). Giáo trình Chương 2 lấy chính ví dụ này: Sản xuất sản phẩm mới bằng công nghệ khác nhưng tận dụng thị trường và kênh phân phối hiện tại (利用现有市场和渠道).",
+                    wrong: "A (同心多元化) dựa trên công nghệ/kỹ thuật cũ (VD: hãng ô tô làm máy kéo). C (集团多元化) không liên quan gì đến công nghệ hay thị trường cũ. D (后向一体化) là thâu tóm nhà cung cấp."
+                }
+            },
+            // CHƯƠNG 3
+            {
+                id: 8,
+                chapter: "ch3",
+                questionCn: "根据恩格尔定律（Engel's Law），随着家庭收入的增加，会出现以下哪种变化趋势？（ ）",
+                questionVi: "Theo Định luật Engel (恩格尔定律), khi thu nhập của hộ gia đình tăng lên thì sẽ xuất hiện xu hướng biến đổi nào sau đây? ( )",
+                optionsCn: [
+                    "A. 用于购买食品的支出占家庭收入的比重（恩格尔系数）会上升",
+                    "B. 用于购买食品的支出占家庭收入的比重（恩格尔系数）会下降",
+                    "C. 用于娱乐、教育、保健和储蓄的支出比重会下降",
+                    "D. 用于住房的支出比重会大幅度飙升"
+                ],
+                optionsVi: [
+                    "Tỷ trọng chi tiêu mua thực phẩm trong thu nhập gia đình (Hệ số Engel) sẽ tăng lên",
+                    "Tỷ trọng chi tiêu mua thực phẩm trong thu nhập gia đình (Hệ số Engel) sẽ giảm xuống",
+                    "Tỷ trọng chi tiêu cho giải trí, giáo dục, y tế và tiết kiệm sẽ giảm xuống",
+                    "Tỷ trọng chi tiêu cho nhà ở sẽ tăng vọt mạnh mẽ"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác. Theo 恩格尔定律 (Định luật Engel - Chương 3): Khi thu nhập gia đình tăng, tỷ trọng chi mua thực phẩm (恩格尔系数) giảm; tỷ trọng chi nhà ở cơ bản không đổi; tỷ trọng chi cho trang phục, giải trí, giáo dục, y tế và tiết kiệm tăng lên.",
+                    wrong: "A, C, D đều trái ngược hoàn toàn với quy luật của nhà thống kê học người Đức Ernst Engel."
+                }
+            },
+            {
+                id: 9,
+                chapter: "ch3",
+                questionCn: "在环境威胁与市场机会综合分析矩阵中，“高机会、高威胁”的业务属于（ ）。",
+                questionVi: "Trong ma trận phân tích tổng hợp đe dọa môi trường và cơ hội thị trường, hoạt động kinh doanh có 'Cơ hội cao, Đe dọa cao' thuộc loại nào ( ).",
+                optionsCn: [
+                    "A. 理想业务",
+                    "B. 冒险业务",
+                    "C. 成熟业务",
+                    "D. 困难业务"
+                ],
+                optionsVi: [
+                    "Kinh doanh lý tưởng",
+                    "Kinh doanh mạo hiểm",
+                    "Kinh doanh trưởng thành",
+                    "Kinh doanh khó khăn"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (冒险业务 - Kinh doanh mạo hiểm). Theo Hình 3-5 giáo trình: 高机会 + 高威胁 = 冒险业务, doanh nghiệp cần phân tích kỹ điểm mạnh yếu để đột phá.",
+                    wrong: "A (理想业务): 高机会 + 低威胁. C (成熟业务): 低机会 + 低威胁. D (困难业务): 低机会 + 高威胁."
+                }
+            },
+            // CHƯƠNG 4
+            {
+                id: 10,
+                chapter: "ch4",
+                questionCn: "当消费者购买“低度介入但品牌差异大”的产品（例如购买饼干）时，其购买行为属于（ ）。",
+                questionVi: "Khi người tiêu dùng mua sản phẩm có 'mức độ tham gia thấp nhưng khác biệt thương hiệu lớn' (ví dụ mua bánh quy), hành vi mua của họ thuộc loại nào ( ).",
+                optionsCn: [
+                    "A. 复杂的购买行为",
+                    "B. 减少失调感的购买行为",
+                    "C. 寻求多样化的购买行为",
+                    "D. 习惯性的购买行为"
+                ],
+                optionsVi: [
+                    "Hành vi mua phức tạp",
+                    "Hành vi mua giảm thiểu sự bất hòa",
+                    "Hành vi mua tìm kiếm sự đa dạng",
+                    "Hành vi mua theo thói quen"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (寻求多样化的购买行为 - Hành vi mua tìm kiếm sự đa dạng). Theo Bảng 4-1 của Assael: 低度介入 + 品牌差异大 -> Khách hàng đổi nhãn hiệu không phải vì không hài lòng mà vì muốn thử khẩu vị mới.",
+                    wrong: "A: 高度介入 + 品牌差异大. B: 高度介入 + 品牌差异小. D: 低度介入 + 品牌差异小."
+                }
+            },
+            {
+                id: 11,
+                chapter: "ch4",
+                questionCn: "在产业购买决策中，迈尔斯（Miles）提出的“价值分析（Value Analysis）”基本公式是（ ）。",
+                questionVi: "Trong quyết định mua hàng công nghiệp, công thức cơ bản của 'Phân tích giá trị (价值分析)' do Miles đề xuất là ( ).",
+                optionsCn: [
+                    "A. V = C / F（价值 = 成本 / 功能）",
+                    "B. V = F / C（价值 = 功能 / 成本）",
+                    "C. V = F × C（价值 = 功能 × 成本）",
+                    "D. V = F - C（价值 = 功能 - 成本）"
+                ],
+                optionsVi: [
+                    "V = C / F (Giá trị = Chi phí / Công năng)",
+                    "V = F / C (Giá trị = Công năng / Chi phí)",
+                    "V = F × C (Giá trị = Công năng × Chi phí)",
+                    "V = F - C (Giá trị = Công năng - Chi phí)"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (V = F / C). Trong đó F (Function) là công năng/giá trị sử dụng của sản phẩm, C (Cost) là chi phí/nguồn lực tiêu hao.",
+                    wrong: "A, C, D sai công thức toán học của phân tích giá trị."
+                }
+            },
+            {
+                id: 12,
+                chapter: "ch4",
+                questionCn: "在政府采购中，必须保证原有采购项目一致性或服务配套的要求，需要继续从原供应商处添购，且添购资金总额不超过原合同采购金额的（ ）时，可采用“单一来源采购”。",
+                questionVi: "Trong mua sắm chính phủ, khi phải đảm bảo tính nhất quán hoặc đồng bộ dịch vụ của dự án cũ, cần mua bổ sung từ nhà cung cấp ban đầu và tổng kinh phí mua thêm không vượt quá ( ) giá trị hợp đồng gốc thì được áp dụng 'Mua từ một nguồn duy nhất (单一来源采购)'.",
+                optionsCn: [
+                    "A. 5%",
+                    "B. 10%",
+                    "C. 15%",
+                    "D. 20%"
+                ],
+                optionsVi: [
+                    "5%",
+                    "10%",
+                    "15%",
+                    "20%"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (10%). Giáo trình Chương 4 quy định: 不超过原合同采购金额的10% (không vượt quá 10% giá trị hợp đồng mua sắm ban đầu).",
+                    wrong: "Các mức 5%, 15%, 20% không đúng với quy định trong giáo trình."
+                }
+            },
+            // CHƯƠNG 5
+            {
+                id: 13,
+                chapter: "ch5",
+                questionCn: "德尔菲法（Delphi Method）属于以下哪一种市场调研与需求预测方法？（ ）",
+                questionVi: "Phương pháp Delphi (德尔菲法) thuộc loại phương pháp nghiên cứu thị trường và dự báo nhu cầu nào sau đây? ( )",
+                optionsCn: [
+                    "A. 观察法",
+                    "B. 实验法",
+                    "C. 专家意见法（专家估计法）",
+                    "D. 时间序列分析法"
+                ],
+                optionsVi: [
+                    "Phương pháp quan sát",
+                    "Phương pháp thực nghiệm",
+                    "Phương pháp ý kiến chuyên gia (ước tính chuyên gia)",
+                    "Phương pháp phân tích chuỗi thời gian"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (专家意见法 / 专家估计法). Phương pháp Delphi là hình thức phổ biến của phương pháp chuyên gia, trong đó các chuyên gia dự báo độc lập ẩn danh qua nhiều vòng phản hồi để tránh tâm lý đám đông.",
+                    wrong: "A, B, D là các phương pháp nghiên cứu/dự báo khác."
+                }
+            },
+            // CHƯƠNG 7
+            {
+                id: 14,
+                chapter: "ch7",
+                questionCn: "根据人们记忆的规律，品牌命名的长度一般以不超过（ ）为宜，以便于识别、发音和记忆。",
+                questionVi: "Theo quy luật trí nhớ của con người, độ dài của tên thương hiệu thường không nên vượt quá ( ) để thuận tiện cho việc nhận diện, phát âm và ghi nhớ.",
+                optionsCn: [
+                    "A. 三个字",
+                    "B. 五个字",
+                    "C. 七个字",
+                    "D. 十个字"
+                ],
+                optionsVi: [
+                    "3 chữ",
+                    "5 chữ",
+                    "7 chữ",
+                    "10 chữ"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (五个字 - 5 chữ). Chương 7 nêu rõ: '根据人们的记忆规律，一般以不超过五个字为宜'.",
+                    wrong: "Các con số 3, 7, 10 không phải quy chuẩn nêu trong sách."
+                }
+            },
+            {
+                id: 15,
+                chapter: "ch7",
+                questionCn: "美国杜邦化学公司调查发现，有（ ）的消费者是根据商品的包装来选购商品的，这被称为“杜邦定律”。",
+                questionVi: "Khảo sát của công ty hóa chất DuPont (Mỹ) phát hiện có ( ) người tiêu dùng lựa chọn mua hàng hóa dựa vào bao bì của sản phẩm, điều này được gọi là 'Định luật DuPont (杜邦定律)'.",
+                optionsCn: [
+                    "A. 45%",
+                    "B. 53%",
+                    "C. 63%",
+                    "D. 75%"
+                ],
+                optionsVi: [
+                    "45%",
+                    "53%",
+                    "63%",
+                    "75%"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (63%). Chương 7 trích dẫn: 63% người tiêu dùng chọn mua hàng dựa vào bao bì sản phẩm — gọi là 杜邦定律 (Định luật DuPont).",
+                    wrong: "45% là tỷ lệ phụ nữ đi siêu thị mua vượt dự tính do bao bì đẹp (báo cáo của công ty nghiên cứu thị trường Anh). 53% và 75% là số liệu nhiễu."
+                }
+            },
+            {
+                id: 16,
+                chapter: "ch7",
+                questionCn: "根据罗杰斯（Everett Rogers）的创新扩散理论，通常扮演“意见领袖”角色的“早期采用者”占全部潜在采用者的（ ）。",
+                questionVi: "Theo lý thuyết khuếch tán đổi mới của Everett Rogers, nhóm 'Người chấp nhận sớm (早期采用者)' — những người thường đóng vai trò là 'thủ lĩnh dư luận (意见领袖)' — chiếm tỷ lệ ( ) tổng số người chấp nhận tiềm năng.",
+                optionsCn: [
+                    "A. 2.5%",
+                    "B. 13.5%",
+                    "C. 34%",
+                    "D. 16%"
+                ],
+                optionsVi: [
+                    "2.5%",
+                    "13.5%",
+                    "34%",
+                    "16%"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (13.5%). Theo Hình 7-3: 创新采用者 (2.5%) -> 早期采用者 (13.5%) -> 早期大众 (34%) -> 晚期大众 (34%) -> 落后采用者 (16%).",
+                    wrong: "A (2.5%) là 创新采用者 (Người tiên phong). C (34%) là 早期大众 hoặc 晚期大众. D (16%) là 落后采用者 (Người lạc hậu)."
+                }
+            },
+            // CHƯƠNG 8
+            {
+                id: 17,
+                chapter: "ch8",
+                questionCn: "在企业产品定价中，某种产品的最高价格和最低价格分别取决于（ ）。",
+                questionVi: "Trong định giá sản phẩm của doanh nghiệp, mức giá cao nhất và mức giá thấp nhất của một sản phẩm lần lượt phụ thuộc vào ( ).",
+                optionsCn: [
+                    "A. 最高价格取决于成本费用，最低价格取决于市场需求",
+                    "B. 最高价格取决于市场需求，最低价格取决于成本费用",
+                    "C. 最高价格和最低价格都完全取决于竞争对手",
+                    "D. 最高价格取决于政府规定，最低价格取决于分销商"
+                ],
+                optionsVi: [
+                    "Giá cao nhất phụ thuộc chi phí, giá thấp nhất phụ thuộc nhu cầu thị trường",
+                    "Giá cao nhất phụ thuộc nhu cầu thị trường, giá thấp nhất phụ thuộc chi phí",
+                    "Cả giá cao nhất và thấp nhất đều hoàn toàn phụ thuộc đối thủ cạnh tranh",
+                    "Giá cao nhất phụ thuộc quy định chính phủ, giá thấp nhất phụ thuộc nhà phân phối"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác. Giáo trình Chương 8 khẳng định: '某种产品的最高价格取决于市场需求，最低价格取决于这种产品的成本费用'.",
+                    wrong: "A đảo ngược hoàn toàn bản chất kinh tế. C và D không phải giới hạn cơ bản của định giá."
+                }
+            },
+            {
+                id: 18,
+                chapter: "ch8",
+                questionCn: "企业在新产品上市时采取“渗透定价策略”的必要前提条件是（ ）。",
+                questionVi: "Điều kiện tiền đề cần thiết để doanh nghiệp áp dụng 'Chiến lược định giá thâm nhập (渗透定价策略)' khi tung sản phẩm mới ra thị trường là ( ).",
+                optionsCn: [
+                    "A. 需求价格弹性很小，顾客对价格不敏感",
+                    "B. 产品有绝对专利壁垒且单位成本不随产量增加而下降",
+                    "C. 需求价格弹性大，且产品具有显著的规模经济效益",
+                    "D. 企业希望在短期内迅速收回全部投资成本"
+                ],
+                optionsVi: [
+                    "Độ co giãn của cầu theo giá rất nhỏ, khách hàng không nhạy cảm với giá",
+                    "Sản phẩm có rào cản bằng sáng chế tuyệt đối và chi phí đơn vị không giảm khi tăng sản lượng",
+                    "Độ co giãn của cầu theo giá lớn, và sản phẩm có hiệu quả kinh tế theo quy mô rõ rệt",
+                    "Doanh nghiệp muốn thu hồi nhanh toàn bộ vốn đầu tư trong thời gian ngắn"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác. Chương 8 nêu 2 điều kiện tiền đề của 渗透定价 (Định giá thâm nhập): (1) 需求价格弹性大 (Độ co giãn của cầu theo giá lớn); (2) 具有规模经济效益 (Có hiệu quả kinh tế theo quy mô).",
+                    wrong: "A và D là điều kiện và mục đích của 撇脂定价 (Chiến lược định giá hớt váng)."
+                }
+            },
+            {
+                id: 19,
+                chapter: "ch8",
+                questionCn: "在地区定价策略中，卖方承担产品出厂价、运费以及把货物运至目的港的保险费的定价形式是（ ）。",
+                questionVi: "Trong chiến lược định giá theo khu vực, hình thức định giá mà người bán chịu giá xuất xưởng, cước vận chuyển và phí bảo hiểm đưa hàng tới cảng đích là ( ).",
+                optionsCn: [
+                    "A. FOB 原产地定价（离岸价）",
+                    "B. CIF 定价（到岸价）",
+                    "C. 基点定价",
+                    "D. 区域定价"
+                ],
+                optionsVi: [
+                    "Định giá FOB nguyên sản địa (giá giao lên tàu nơi đi)",
+                    "Định giá CIF (giá giao tại cảng đích)",
+                    "Định giá theo điểm gốc",
+                    "Định giá theo vùng"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (CIF 定价 / 到岸价 - Cost, Insurance and Freight). Người bán chịu chi phí vận chuyển và bảo hiểm tới cảng đích, rất thu hút khách hàng ở xa.",
+                    wrong: "A (FOB - 离岸价): Người bán chỉ giao hàng lên phương tiện vận tải tại nơi đi, mọi rủi ro và cước phí sau đó người mua chịu."
+                }
+            },
+            // CHƯƠNG 9
+            {
+                id: 20,
+                chapter: "ch9",
+                questionCn: "对于牙膏、饮料、香烟等日常“便利品”，生产企业通常采用的分销渠道宽度策略是（ ）。",
+                questionVi: "Đối với các 'hàng tiện lợi (便利品)' hàng ngày như kem đánh răng, nước giải khát, thuốc lá, doanh nghiệp sản xuất thường áp dụng chiến lược chiều rộng kênh phân phối nào ( ).",
+                optionsCn: [
+                    "A. 独家分销",
+                    "B. 选择分销",
+                    "C. 密集分销",
+                    "D. 零层直接渠道"
+                ],
+                optionsVi: [
+                    "Phân phối độc quyền",
+                    "Phân phối chọn lọc",
+                    "Phân phối rộng rãi / dày đặc",
+                    "Kênh trực tiếp không cấp"
+                ],
+                correct: 2,
+                explanation: {
+                    right: "Đáp án C chính xác (密集分销 - Phân phối dày đặc/rộng rãi). Chương 9 nêu rõ: 便利品 (Hàng tiện lợi) và vật tư công nghiệp thông dụng thường dùng 密集分销 để khách hàng có thể mua mọi lúc mọi nơi.",
+                    wrong: "A (独家分销) dùng cho hàng đặc biệt cao cấp/ô tô. B (选择分销) dùng cho hàng mua sắm (选购品). D (零层渠道) chủ yếu dùng cho thiết bị công nghiệp đắt tiền."
+                }
+            },
+            {
+                id: 21,
+                chapter: "ch9",
+                questionCn: "“商人批发商”与“经纪人和代理商”最根本的区别在于（ ）。",
+                questionVi: "Sự khác biệt căn bản nhất giữa 'Thương nhân bán buôn (商人批发商)' và 'Môi giới, Đại lý (经纪人和代理商)' nằm ở điểm nào ( ).",
+                optionsCn: [
+                    "A. 商人批发商拥有所经营商品的所有权，而经纪人和代理商不拥有商品所有权",
+                    "B. 经纪人和代理商拥有的仓库面积比商人批发商更大",
+                    "C. 商人批发商只赚取固定比例的佣金",
+                    "D. 经纪人和代理商只活跃在消费品市场"
+                ],
+                optionsVi: [
+                    "Thương nhân bán buôn sở hữu quyền sở hữu hàng hóa kinh doanh, còn môi giới và đại lý không có quyền sở hữu",
+                    "Môi giới và đại lý sở hữu diện tích kho bãi lớn hơn thương nhân bán buôn",
+                    "Thương nhân bán buôn chỉ kiếm tiền hoa hồng theo tỷ lệ cố định",
+                    "Môi giới và đại lý chỉ hoạt động ở thị trường hàng tiêu dùng"
+                ],
+                correct: 0,
+                explanation: {
+                    right: "Đáp án A chính xác. Chương 9 nêu rõ: 商人批发商 (Thương nhân bán buôn) 取得产品所有权 (có quyền sở hữu sản phẩm); còn 经纪人和代理商 (Môi giới và Đại lý) 没有所有权 (không có quyền sở hữu) và chỉ hưởng hoa hồng (佣金).",
+                    wrong: "B, C, D đều sai sự thật."
+                }
+            },
+            // CHƯƠNG 10
+            {
+                id: 22,
+                chapter: "ch10",
+                questionCn: "当产品进入产品生命周期的“衰退期”时，企业应优先采用的主导促销工具是（ ）。",
+                questionVi: "Khi sản phẩm bước vào 'Giai đoạn suy thoái (衰退期)' của chu kỳ sống sản phẩm, công cụ xúc tiến chủ đạo doanh nghiệp nên ưu tiên áp dụng là ( ).",
+                optionsCn: [
+                    "A. 大规模电视广告宣传",
+                    "B. 以营业推广（销售促进）为主，辅以减价",
+                    "C. 公共关系宣传",
+                    "D. 扩充庞大的直销人员队伍"
+                ],
+                optionsVi: [
+                    "Tuyên truyền quảng cáo truyền hình quy mô lớn",
+                    "Lấy khuyến mại (xúc tiến bán) làm chính, kết hợp giảm giá",
+                    "Tuyên truyền quan hệ công chúng",
+                    "Mở rộng đội ngũ nhân viên bán hàng trực tiếp khổng lồ"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (以营业推广为主，辅以减价). Theo Bảng 10-1: Giai đoạn suy thoái (衰退期) trọng tâm là kích thích mua hàng nhanh và giải phóng hàng tồn, nên lấy 营业推广 (Khuyến mại) làm chính, kết hợp giảm giá.",
+                    wrong: "A (广告) là công cụ chính của giai đoạn Giới thiệu (导入期) và Tăng trưởng/Trưởng thành."
+                }
+            },
+            {
+                id: 23,
+                chapter: "ch10",
+                questionCn: "在制定广告预算时，“销售百分比法”最大的缺点是（ ）。",
+                questionVi: "Khi lập ngân sách quảng cáo, nhược điểm lớn nhất của 'Phương pháp tỷ lệ phần trăm doanh số (销售百分比法)' là ( ).",
+                optionsCn: [
+                    "A. 计算方法过于复杂，难以操作",
+                    "B. 把销售收入当成广告支出的原因而不是结果，导致因果倒置",
+                    "C. 容易引发竞争对手之间的广告大战",
+                    "D. 完全脱离了企业的实际财务承受能力"
+                ],
+                optionsVi: [
+                    "Phương pháp tính toán quá phức tạp, khó thao tác",
+                    "Coi doanh thu bán hàng là nguyên nhân chứ không phải kết quả của chi phí quảng cáo, dẫn đến đảo ngược nhân quả",
+                    "Dễ châm ngòi chiến tranh quảng cáo giữa các đối thủ cạnh tranh",
+                    "Hoàn toàn tách rời khả năng chịu đựng tài chính thực tế của doanh nghiệp"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác. Giáo trình Chương 10 chỉ rõ nhược điểm số 1 của 销售百分比法 là: '把销售收入当成了广告支出的因而不是果，造成了因果倒置' (Coi doanh thu là nguyên nhân thay vì kết quả của quảng cáo, gây đảo ngược nhân quả).",
+                    wrong: "A sai vì phương pháp này rất đơn giản. C sai vì nó giúp tránh chiến tranh quảng cáo. D sai vì nó phản ánh khả năng chi trả theo doanh thu."
+                }
+            },
+            // CHƯƠNG 11
+            {
+                id: 24,
+                chapter: "ch11",
+                questionCn: "在市场营销控制中，衡量“不同产品、不同地区、不同顾客群和不同分销渠道的盈亏情况”属于（ ）。",
+                questionVi: "Trong kiểm soát Marketing, việc đo lường 'tình hình lời lỗ của từng sản phẩm, khu vực, nhóm khách hàng và kênh phân phối khác nhau' thuộc loại kiểm soát nào ( ).",
+                optionsCn: [
+                    "A. 年度计划控制",
+                    "B. 盈利能力控制",
+                    "C. 营销效率控制",
+                    "D. 战略控制"
+                ],
+                optionsVi: [
+                    "Kiểm soát kế hoạch năm",
+                    "Kiểm soát khả năng sinh lời",
+                    "Kiểm soát hiệu quả Marketing",
+                    "Kiểm soát chiến lược"
+                ],
+                correct: 1,
+                explanation: {
+                    right: "Đáp án B chính xác (盈利能力控制 - Kiểm soát khả năng sinh lời). Theo Bảng 11-4: 盈利能力控制 do quản lý cấp trung thực hiện nhằm kiểm tra doanh nghiệp đang kiếm lời hay thua lỗ ở từng sản phẩm, khu vực, nhóm khách hàng, kênh bán hàng...",
+                    wrong: "A (年度计划控制) kiểm tra mục tiêu kế hoạch năm có đạt không. C (营销效率控制) đánh giá hiệu suất chi tiêu. D (战略控制) đánh giá cơ hội chiến lược tổng thể và đạo đức."
+                }
+            },
+            {
+                id: 25,
+                chapter: "ch11",
+                questionCn: "市场营销审计（Marketing Audit）的四大基本特性是（ ）。",
+                questionVi: "Bốn đặc tính cơ bản của Kiểm toán Marketing (市场营销审计) là ( ).",
+                optionsCn: [
+                    "A. 全面性、系统性、独立性、定期性",
+                    "B. 客观性、准确性、保密性、灵活性",
+                    "C. 经济性、可控性、适应性、高效性",
+                    "D. 计划性、组织性、指挥性、协调性"
+                ],
+                optionsVi: [
+                    "Tính toàn diện, Tính hệ thống, Tính độc lập, Tính định kỳ",
+                    "Tính khách quan, Tính chính xác, Tính bảo mật, Tính linh hoạt",
+                    "Tính kinh tế, Tính kiểm soát, Tính thích ứng, Tính hiệu quả cao",
+                    "Tính kế hoạch, Tính tổ chức, Tính chỉ huy, Tính phối hợp"
+                ],
+                correct: 0,
+                explanation: {
+                    right: "Đáp án A chính xác (全面性、系统性、独立性、定期性). Chương 11 nêu rõ 4 đặc tính của 市场营销审计: Tính toàn diện, Tính hệ thống, Tính độc lập và Tính định kỳ.",
+                    wrong: "C là tiêu chuẩn đánh giá kênh phân phối (经济性、可控性、适应性). D là các chức năng quản trị chung."
+                }
+            }
+        ];
+
+        // ==========================================
+        // TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================
+        let currentChapter = "all";
+        let quizMode = "all"; // 'all' | 'wrong'
+        let showChinese = true;
+        let showQuizVi = true;
+        let userAnswers = {}; // { questionId: selectedOptionIndex }
+        let wrongQuestionIds = new Set();
+        let currentQuestionsList = [...quizQuestions];
+
+        // ==========================================
+        // KHỞI TẠO & RENDER GIAO DIỆN
+        // ==========================================
+        window.onload = function () {
+            renderTheory();
+            renderQuiz();
+            updateScoreUI();
+        };
+
+        // Chuyển Tab chính (Lý thuyết riêng / Trắc nghiệm riêng)
+        function switchMainTab(tab) {
+            const theoryPanel = document.getElementById('theoryPanel');
+            const quizPanel = document.getElementById('quizPanel');
+            const tabTheoryBtn = document.getElementById('tabTheory');
+            const tabQuizBtn = document.getElementById('tabQuiz');
+
+            if (tab === 'theory') {
+                theoryPanel.classList.remove('hidden');
+                theoryPanel.classList.add('flex');
+                quizPanel.classList.add('hidden');
+                quizPanel.classList.remove('flex');
+                tabTheoryBtn.className = "flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-indigo-600 border-b-4 border-indigo-600 flex items-center justify-center gap-2 transition";
+                tabQuizBtn.className = "flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-slate-500 hover:text-slate-800 border-b-4 border-transparent flex items-center justify-center gap-2 transition";
+            } else {
+                theoryPanel.classList.add('hidden');
+                theoryPanel.classList.remove('flex');
+                quizPanel.classList.remove('hidden');
+                quizPanel.classList.add('flex');
+                tabQuizBtn.className = "flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-indigo-600 border-b-4 border-indigo-600 flex items-center justify-center gap-2 transition";
+                tabTheoryBtn.className = "flex-1 md:flex-none px-6 py-3.5 text-base md:text-lg font-bold text-slate-500 hover:text-slate-800 border-b-4 border-transparent flex items-center justify-center gap-2 transition";
+            }
+        }
+
+        // Hiển thị thông báo nhỏ (thay thế alert)
+        function showToast(msg) {
+            const toast = document.getElementById('toastBox');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Chuyển đổi chương học
+        function changeChapter() {
+            currentChapter = document.getElementById('chapterSelect').value;
+            renderTheory();
+            filterAndRenderQuiz();
+        }
+
+        // Bật/tắt hiển thị đoạn trích tiếng Trung gốc ở phần Lý thuyết
+        function toggleChineseOnly() {
+            showChinese = !showChinese;
+            const btn = document.getElementById('btnToggleLang');
+            btn.textContent = showChinese ? "Song ngữ: BẬT" : "Song ngữ: TẮT";
+            btn.classList.toggle('bg-indigo-50', showChinese);
+            btn.classList.toggle('text-indigo-700', showChinese);
+            renderTheory();
+        }
+
+        // Bật/tắt dịch tiếng Việt ở phần Trắc nghiệm (để luyện thi 100% tiếng Trung)
+        function toggleQuizVietnamese() {
+            showQuizVi = !showQuizVi;
+            const btn = document.getElementById('btnToggleQuizVi');
+            btn.textContent = showQuizVi ? "Dịch Việt: BẬT" : "Dịch Việt: TẮT (100% Trung)";
+            btn.classList.toggle('bg-indigo-50', showQuizVi);
+            btn.classList.toggle('text-indigo-700', showQuizVi);
+            renderQuiz();
+        }
+
+        // Tìm kiếm trong lý thuyết
+        function filterTheory() {
+            renderTheory();
+        }
+
+        // Render cột Lý thuyết bên trái (Chữ to, thoáng, dễ đọc)
+        function renderTheory() {
+            const container = document.getElementById('theoryContent');
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            container.innerHTML = "";
+
+            const filteredChapters = theoryData.filter(ch => currentChapter === "all" || ch.id === currentChapter);
+            let matchCount = 0;
+
+            filteredChapters.forEach(ch => {
+                // Lọc các mục con theo từ khóa
+                const matchingSections = ch.sections.filter(sec => {
+                    if (!keyword) return true;
+                    return sec.heading.toLowerCase().includes(keyword) ||
+                           sec.cn.toLowerCase().includes(keyword) ||
+                           sec.vi.toLowerCase().includes(keyword) ||
+                           sec.note.toLowerCase().includes(keyword);
+                });
+
+                if (matchingSections.length === 0) return;
+                matchCount += matchingSections.length;
+
+                const chapterBlock = document.createElement('div');
+                chapterBlock.className = "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
+
+                let sectionsHTML = matchingSections.map(sec => `
+                    <div class="p-5 md:p-7 border-b border-slate-100 last:border-b-0 hover:bg-slate-50/50 transition">
+                        <h3 class="font-bold text-slate-900 text-lg md:text-xl mb-3 flex items-start gap-2.5">
+                            <span class="text-indigo-600 mt-0.5">▪</span>
+                            <span>${sec.heading}</span>
+                        </h3>
+                        ${showChinese ? `
+                        <div class="cn-text bg-amber-50/80 border-l-4 border-amber-400 p-4 rounded-r-xl text-base md:text-lg text-slate-900 mb-4 leading-relaxed">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-700 block mb-1">Nguyên văn giáo trình:</span>
+                            ${sec.cn}
+                        </div>` : ''}
+                        <div class="text-base md:text-lg text-slate-700 leading-relaxed space-y-2 mb-4">
+                            ${sec.vi}
+                        </div>
+                        <div class="bg-indigo-50/80 border border-indigo-100 rounded-xl p-4 text-sm md:text-base text-indigo-950 leading-relaxed">
+                            <span class="font-bold text-indigo-700">💡 Trọng tâm thi cử:</span> ${sec.note}
+                        </div>
+                    </div>
+                `).join('');
+
+                chapterBlock.innerHTML = `
+                    <div class="bg-gradient-to-r from-slate-800 to-slate-900 text-white px-5 md:px-7 py-4 font-bold text-base md:text-xl flex items-center justify-between">
+                        <span>${ch.title}</span>
+                        <span class="text-xs md:text-sm font-medium bg-white/15 px-3 py-1 rounded-full">${matchingSections.length} mục</span>
+                    </div>
+                    <div>${sectionsHTML}</div>
+                `;
+                container.appendChild(chapterBlock);
+            });
+
+            if (matchCount === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 text-center py-14 text-slate-400">
+                        <p class="text-lg font-medium">Không tìm thấy nội dung phù hợp với "${keyword}"</p>
+                        <p class="text-sm mt-1">Thử tìm bằng từ khóa khác hoặc chọn "Tất cả các chương".</p>
+                    </div>
+                `;
+            }
+        }
+
+        // ==========================================
+        // LOGIC TRẮC NGHIỆM & GIẢI THÍCH
+        // ==========================================
+        function setQuizMode(mode) {
+            quizMode = mode;
+            const btnAll = document.getElementById('modeAll');
+            const btnWrong = document.getElementById('modeWrong');
+
+            if (mode === 'all') {
+                btnAll.className = "px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-indigo-600 text-white shadow-sm transition";
+                btnWrong.className = "px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5";
+            } else {
+                btnWrong.className = "px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-rose-600 text-white shadow-sm transition flex items-center gap-1.5";
+                btnAll.className = "px-4 py-2 text-sm md:text-base font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+            }
+            filterAndRenderQuiz();
+        }
+
+        function filterAndRenderQuiz() {
+            currentQuestionsList = quizQuestions.filter(q => {
+                const matchChapter = (currentChapter === "all" || q.chapter === currentChapter);
+                const matchMode = (quizMode === "all" || wrongQuestionIds.has(q.id));
+                return matchChapter && matchMode;
+            });
+            renderQuiz();
+        }
+
+        function shuffleQuiz() {
+            for (let i = currentQuestionsList.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentQuestionsList[i], currentQuestionsList[j]] = [currentQuestionsList[j], currentQuestionsList[i]];
+            }
+            renderQuiz();
+            showToast("🔀 Đã trộn ngẫu nhiên thứ tự câu hỏi!");
+        }
+
+        function resetQuiz() {
+            userAnswers = {};
+            wrongQuestionIds.clear();
+            updateScoreUI();
+            if (quizMode === 'wrong') {
+                setQuizMode('all');
+            } else {
+                filterAndRenderQuiz();
+            }
+            showToast("↺ Đã đặt lại toàn bộ bài làm!");
+        }
+
+        function selectOption(questionId, optionIndex) {
+            // Nếu đã trả lời rồi thì không cho chọn lại (trừ khi bấm làm lại câu đó)
+            if (userAnswers[questionId] !== undefined) return;
+
+            userAnswers[questionId] = optionIndex;
+            const questionObj = quizQuestions.find(q => q.id === questionId);
+
+            if (optionIndex !== questionObj.correct) {
+                wrongQuestionIds.add(questionId);
+            } else {
+                wrongQuestionIds.delete(questionId);
+            }
+
+            updateScoreUI();
+            renderQuiz();
+        }
+
+        function retrySingleQuestion(questionId) {
+            delete userAnswers[questionId];
+            renderQuiz();
+        }
+
+        function updateScoreUI() {
+            const totalAnswered = Object.keys(userAnswers).length;
+            let correctCount = 0;
+            for (const [qId, ansIdx] of Object.entries(userAnswers)) {
+                const q = quizQuestions.find(item => item.id === parseInt(qId));
+                if (q && q.correct === ansIdx) {
+                    correctCount++;
+                }
+            }
+            document.getElementById('scoreDisplay').textContent = `${correctCount} / ${totalAnswered}`;
+            document.getElementById('wrongCountBadge').textContent = wrongQuestionIds.size;
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContent');
+            container.innerHTML = "";
+
+            if (currentQuestionsList.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center shadow-sm">
+                        <div class="text-5xl mb-3">🎉</div>
+                        <h3 class="font-bold text-slate-800 text-lg md:text-xl">
+                            ${quizMode === 'wrong' ? 'Tuyệt vời! Bạn chưa có câu nào làm sai trong mục này.' : 'Không có câu hỏi nào cho chương này.'}
+                        </h3>
+                        <p class="text-sm md:text-base text-slate-500 mt-2">Hãy chuyển sang chế độ "Tất cả câu hỏi" hoặc chọn chương khác để tiếp tục ôn luyện.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            currentQuestionsList.forEach((q, idx) => {
+                const userChoice = userAnswers[q.id];
+                const isAnswered = userChoice !== undefined;
+                const isCorrect = isAnswered && (userChoice === q.correct);
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl border ${isAnswered ? (isCorrect ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} p-5 md:p-7 shadow-sm transition`;
+
+                // Nhãn chương
+                const chLabel = q.chapter.replace('ch', 'Chương ');
+
+                // Render các đáp án A, B, C, D (Song ngữ Trung - Việt rõ ràng)
+                const optionsHTML = q.optionsCn.map((optCn, optIdx) => {
+                    const optVi = q.optionsVi[optIdx];
+                    let btnClass = "w-full text-left p-3.5 md:p-4 rounded-xl border text-base md:text-lg transition flex items-center justify-between gap-3 ";
+                    let badge = "";
+
+                    if (!isAnswered) {
+                        btnClass += "border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800 cursor-pointer";
+                    } else {
+                        if (optIdx === q.correct) {
+                            btnClass += "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                            badge = `<span class="shrink-0 text-xs md:text-sm bg-emerald-600 text-white px-2.5 py-1 rounded-lg">✓ Đúng</span>`;
+                        } else if (optIdx === userChoice && optIdx !== q.correct) {
+                            btnClass += "border-rose-500 bg-rose-50 text-rose-950 font-medium";
+                            badge = `<span class="shrink-0 text-xs md:text-sm bg-rose-600 text-white px-2.5 py-1 rounded-lg">✕ Bạn chọn</span>`;
+                        } else {
+                            btnClass += "border-slate-100 bg-slate-50/50 text-slate-400 opacity-75";
+                        }
+                    }
+
+                    return `
+                        <button onclick="selectOption(${q.id}, ${optIdx})" ${isAnswered ? 'disabled' : ''} class="${btnClass}">
+                            <div class="leading-snug">
+                                <div class="cn-text font-medium">${optCn}</div>
+                                ${showQuizVi ? `<div class="text-sm md:text-base text-slate-500 font-normal mt-0.5">${optVi}</div>` : ''}
+                            </div>
+                            ${badge}
+                        </button>
+                    `;
+                }).join('');
+
+                // Khung giải thích chi tiết (chỉ hiện sau khi đã chọn đáp án)
+                let explanationHTML = "";
+                if (isAnswered) {
+                    explanationHTML = `
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-3 animate-fadeIn">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                                    ${isCorrect ? '🎯 Chính xác! Phân tích đáp án:' : '⚠️ Chưa chính xác! Giải thích chi tiết:'}
+                                </span>
+                                <button onclick="retrySingleQuestion(${q.id})" class="text-sm text-indigo-600 hover:underline font-semibold">
+                                    Làm lại câu này
+                                </button>
+                            </div>
+                            <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-4 text-sm md:text-base text-emerald-950 leading-relaxed">
+                                <strong>✔ Tại sao đúng:</strong> ${q.explanation.right}
+                            </div>
+                            <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-4 text-sm md:text-base text-rose-950 leading-relaxed">
+                                <strong>✘ Tại sao các câu khác sai:</strong> ${q.explanation.wrong}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs md:text-sm font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-lg">Câu ${idx + 1} • ${chLabel}</span>
+                        ${isAnswered ? (isCorrect ? '<span class="text-sm font-semibold text-emerald-600">+1 điểm</span>' : '<span class="text-sm font-semibold text-rose-600">Đã lưu vào mục Câu sai</span>') : '<span class="text-sm text-slate-400">Chọn 1 đáp án</span>'}
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="cn-text font-bold text-slate-900 text-lg md:text-xl leading-relaxed">${q.questionCn}</h4>
+                        ${showQuizVi ? `<p class="text-sm md:text-base text-slate-600 mt-1.5 leading-relaxed">${q.questionVi}</p>` : ''}
+                    </div>
+                    <div class="space-y-2.5">
+                        ${optionsHTML}
+                    </div>
+                    ${explanationHTML}
+                `;
+
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
